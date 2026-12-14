@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="결혼 예산표" />
+  <meta name="theme-color" content="#f8fafc" />
+  <title>결혼 예산표 · 상호 &amp; 진희 (2027.1.9)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f43f5e'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fff1f2'/%3E%3Cpath transform='translate(8 10) scale(2)' fill='%23f43f5e' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-lg dark:border-slate-700 dark:bg-slate-100 dark:text-slate-900">
+    <svg class="h-4 w-4 shrink-0 text-emerald-400 dark:text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md transition-colors dark:border-slate-800 dark:bg-slate-950/90" style="padding-top: env(safe-area-inset-top);">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex min-w-0 items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-500">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight sm:text-xl">결혼 예산표</h1>
+            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">2027.1.9</span>
+          </div>
+          <p class="truncate text-xs text-slate-500 dark:text-slate-400">상호 &amp; 진희 · 합계포함(Y) 항목만 총합계 반영</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-copy" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>요약 복사</span>
+        </button>
+        <button id="btn-csv" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="hidden sm:inline">CSV 내보내기</span>
+        </button>
+        <button id="btn-reset" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="hidden sm:inline">원본 초기화</span>
+        </button>
+        <button id="btn-theme" type="button" aria-label="다크 모드 전환" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-amber-400 dark:hover:bg-slate-800">
+          <svg id="icon-moon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6">
+    <!-- Summary KPI Cards -->
+    <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <!-- Total Budget -->
+      <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">총합계 (합계포함 Y)</span>
+          <span id="badge-joint-total" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">공동 0원</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1">
+          <span id="kpi-total-included" class="text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl">0</span>
+          <span class="text-sm font-medium text-slate-500 dark:text-slate-400">원</span>
+        </div>
+        <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          <span>합계 제외 (N) 항목</span>
+          <span id="kpi-total-excluded" class="font-semibold tabular-nums text-slate-900 dark:text-slate-100">0원</span>
+        </div>
+      </div>
+
+      <!-- Sangho Total -->
+      <div class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm transition dark:border-blue-900/50 dark:bg-slate-900">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="flex h-6 w-6 items-center justify-center rounded-md bg-blue-500/15 text-blue-500">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <span class="text-sm font-bold text-blue-600 dark:text-blue-400">상호 최종 부담</span>
+          </div>
+          <span id="badge-sangho-ratio" class="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">공동 50%</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1">
+          <span id="kpi-sangho-total" class="text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl">0</span>
+          <span class="text-sm font-medium text-slate-500 dark:text-slate-400">원</span>
+        </div>
+        <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          <span id="kpi-sangho-solo" class="tabular-nums">단독 0원</span>
+          <span id="kpi-sangho-joint" class="tabular-nums">+ 공동 몫 0원</span>
+        </div>
+      </div>
+
+      <!-- Jinhee Total -->
+      <div class="rounded-2xl border border-rose-100 bg-white p-5 shadow-sm transition dark:border-rose-900/50 dark:bg-slate-900">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="flex h-6 w-6 items-center justify-center rounded-md bg-rose-500/15 text-rose-500">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <span class="text-sm font-bold text-rose-600 dark:text-rose-400">진희 최종 부담</span>
+          </div>
+          <span id="badge-jinhee-ratio" class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">공동 50%</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1">
+          <span id="kpi-jinhee-total" class="text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl">0</span>
+          <span class="text-sm font-medium text-slate-500 dark:text-slate-400">원</span>
+        </div>
+        <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          <span id="kpi-jinhee-solo" class="tabular-nums">단독 0원</span>
+          <span id="kpi-jinhee-joint" class="tabular-nums">+ 공동 몫 0원</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Joint Ratio Control Bar -->
+    <section class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition dark:border-slate-800 dark:bg-slate-900">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+        <div class="flex min-w-0 items-start gap-3">
+          <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm font-bold">공동 비용 분담 비율</h2>
+              <span id="ratio-label-pill" class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">상호 50% : 진희 50%</span>
+            </div>
+            <p id="ratio-desc" class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">'공동' 지정 합계포함(Y) 항목을 설정 비율로 자동 배분</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">상호</span>
+            <input id="ratio-slider" type="range" min="0" max="100" step="1" value="50" class="h-2 w-28 cursor-pointer accent-blue-600 sm:w-40" />
+            <div class="flex items-center rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 dark:border-slate-700 dark:bg-slate-800">
+              <input id="ratio-input" type="number" min="0" max="100" value="50" class="w-11 bg-transparent text-right text-xs font-bold tabular-nums focus:outline-none" />
+              <span class="ml-0.5 text-xs text-slate-400">%</span>
+            </div>
+            <span id="ratio-jinhee-text" class="text-xs font-semibold text-rose-600 dark:text-rose-400">진희 50%</span>
+          </div>
+
+          <div class="flex items-center gap-1" id="ratio-presets">
+            <button type="button" data-preset="50" class="ratio-preset rounded-md px-2.5 py-1 text-xs font-semibold transition">50:50</button>
+            <button type="button" data-preset="60" class="ratio-preset rounded-md px-2.5 py-1 text-xs font-semibold transition">60:40</button>
+            <button type="button" data-preset="70" class="ratio-preset rounded-md px-2.5 py-1 text-xs font-semibold transition">70:30</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Share Stacked Bar -->
+    <section class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-bold">카테고리별 예산 비중 (합계포함 Y)</h2>
+        <span id="share-total-label" class="text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">총 0원</span>
+      </div>
+      <div id="share-bar" class="flex h-3.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"></div>
+      <div id="share-legend" class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3 lg:grid-cols-6"></div>
+    </section>
+
+    <!-- Filter & Search Toolbar -->
+    <section class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+      <div class="relative min-w-0 flex-1 sm:max-w-xs">
+        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" type="text" placeholder="항목명 또는 비고 검색..." class="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-8 text-xs font-medium text-slate-900 placeholder-slate-400 transition focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500" />
+        <button id="search-clear" type="button" aria-label="검색어 지우기" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="payer-filter-group" class="inline-flex items-center rounded-xl border border-slate-200 bg-white p-1 text-xs dark:border-slate-800 dark:bg-slate-900">
+          <button type="button" data-payer="전체" class="payer-filter rounded-lg px-2.5 py-1 font-semibold transition">전체</button>
+          <button type="button" data-payer="상호" class="payer-filter rounded-lg px-2.5 py-1 font-semibold transition">상호</button>
+          <button type="button" data-payer="진희" class="payer-filter rounded-lg px-2.5 py-1 font-semibold transition">진희</button>
+          <button type="button" data-payer="공동" class="payer-filter rounded-lg px-2.5 py-1 font-semibold transition">공동</button>
+        </div>
+
+        <div id="include-filter-group" class="inline-flex items-center rounded-xl border border-slate-200 bg-white p-1 text-xs dark:border-slate-800 dark:bg-slate-900">
+          <button type="button" data-include="전체" class="include-filter rounded-lg px-2.5 py-1 font-semibold transition">전체</button>
+          <button type="button" data-include="Y" class="include-filter rounded-lg px-2.5 py-1 font-semibold transition">합계포함 Y</button>
+          <button type="button" data-include="N" class="include-filter rounded-lg px-2.5 py-1 font-semibold transition">제외 N</button>
+        </div>
+
+        <div class="ml-auto flex items-center gap-1 sm:ml-0">
+          <button id="btn-expand-all" type="button" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800">모두 펼치기</button>
+          <button id="btn-collapse-all" type="button" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800">모두 접기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category List -->
+    <section id="categories-container" class="space-y-4"></section>
+
+    <!-- Memo Card -->
+    <section class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition dark:border-slate-800 dark:bg-slate-900">
+      <h2 class="mb-2.5 text-sm font-bold">메모 (노션 기준)</h2>
+      <ul class="list-disc space-y-1.5 pl-5 text-xs text-slate-500 dark:text-slate-400">
+        <li>예식장 3,800,000원과 DVD 390,000원은 총액 기준이며, 예약금을 뺀 잔금(2,800,000원 / 190,000원)은 중복 합산하지 않음</li>
+        <li>진희 아버님 스카프(300,000원)는 미구매 예정 금액</li>
+        <li>워시콤보, 화장대, 밥솥, 짭텐바이미, LP 플레이어는 미구매 결정으로 제외</li>
+        <li>공동 비용은 상호와 진희가 설정 비율(기본 50:50)로 분담</li>
+      </ul>
+    </section>
+
+    <footer class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-white/70 px-4 py-3 text-xs text-slate-500 dark:border-slate-800/80 dark:bg-slate-900/50 dark:text-slate-400">
+      <span>모든 수정 내역은 현재 브라우저(localStorage)에 자동 저장됨</span>
+      <span>상호 &amp; 진희 결혼 예산 관리</span>
+    </footer>
+  </main>
+
+  <script>
+    const INITIAL_RATIO = 50;
+    const INITIAL_CATEGORIES = [
+      {
+        id: 'cat-1',
+        name: '예식장, 촬영',
+        items: [
+          { id: 'item-1-1', name: '예식장 (아시아드 그레이스홀)', amount: 3800000, payer: '공동', include: true, note: '예약금 100만원 / 잔금 280만원 / 드레스, 메이크업 포함' },
+          { id: 'item-1-2', name: '본식DVD (테레즈필름)', amount: 390000, payer: '공동', include: true, note: '예약금 20만원 / 잔금 19만원' },
+          { id: 'item-1-3', name: '스냅 웨딩촬영 (로젤리엔)', amount: 200000, payer: '공동', include: true, note: '' }
+        ]
+      },
+      {
+        id: 'cat-2',
+        name: '예물',
+        items: [
+          { id: 'item-2-1', name: '반지', amount: 1170000, payer: '공동', include: true, note: '메인 링 2 + 가드 링 1' }
+        ]
+      },
+      {
+        id: 'cat-3',
+        name: '혼주, 가족',
+        items: [
+          { id: 'item-3-1', name: '혼주 한복', amount: 638000, payer: '공동', include: true, note: '' },
+          { id: 'item-3-2', name: '혼주 넥타이 (상호, 진희 아버님)', amount: 220000, payer: '공동', include: true, note: '' },
+          { id: 'item-3-3', name: '상견례', amount: 431200, payer: '공동', include: true, note: '' },
+          { id: 'item-3-4', name: '진희 아버님 스카프', amount: 300000, payer: '공동', include: true, note: '예정' },
+          { id: 'item-3-5', name: '상호 아버님 정장', amount: 400000, payer: '공동', include: true, note: '' },
+          { id: 'item-3-6', name: '상견례 선물 (다니엘 투르스)', amount: 170000, payer: '공동', include: true, note: '' }
+        ]
+      },
+      {
+        id: 'cat-4',
+        name: '식 진행',
+        items: [
+          { id: 'item-4-1', name: '청첩장', amount: 71000, payer: '공동', include: true, note: '청첩장 21,000원, 봉투 30,000원, 스티커 20,000원' },
+          { id: 'item-4-2', name: '축가, 축사', amount: 300000, payer: '공동', include: true, note: '축가 : 박상호(신랑), 축사 : 김서영' },
+          { id: 'item-4-3', name: '병헌형 사회자 비용', amount: 300000, payer: '공동', include: true, note: '' },
+          { id: 'item-4-4', name: '병헌형 비행기 티켓', amount: 600000, payer: '상호', include: true, note: '독일에서 초대, 비행기 비용 지원' },
+          { id: 'item-4-5', name: '식대', amount: 0, payer: '공동', include: false, note: '축의금으로 충당' }
+        ]
+      },
+      {
+        id: 'cat-5',
+        name: '청첩장 모임',
+        items: [
+          { id: 'item-5-1', name: '도희 준 1차', amount: 78300, payer: '진희', include: false, note: '영등포구청 이자카야' },
+          { id: 'item-5-2', name: '이한솔', amount: 61500, payer: '상호', include: false, note: '돈거돈락' },
+          { id: 'item-5-3', name: '민우쌤, 음창소', amount: 86000, payer: '상호', include: false, note: '한옥마당' },
+          { id: 'item-5-4', name: '고등학교 동기 (진범, 혜인, 소현, 지혜)', amount: 130000, payer: '상호', include: false, note: '송도 수블라키아 (그리스 음식점)' },
+          { id: 'item-5-5', name: '한신피아노 (꼬들살 뒷고기)', amount: 193000, payer: '상호', include: false, note: '10/29, 인천e음 예술인패스 Y' },
+          { id: 'item-5-6', name: '로마동행 (한와담소반파스텔시티사당점)', amount: 125500, payer: '상호', include: false, note: '11/6, 일시불, 네이버 현대카드' },
+          { id: 'item-5-7', name: '로마동행 (페라)', amount: 52600, payer: '상호', include: false, note: '11/6, 일시불, 네이버 현대카드' },
+          { id: 'item-5-8', name: '정필형 (쌈반)', amount: 46000, payer: '상호', include: false, note: '11/10, 일시불, 네이버 현대카드' },
+          { id: 'item-5-9', name: '유진,재효,경서 (경양카츠 경희대점)', amount: 71200, payer: '상호', include: false, note: '11/17, 카카오뱅크 계좌이체' },
+          { id: 'item-5-10', name: '은정쌤 (샤브인서울합정점)', amount: 248000, payer: '상호', include: false, note: '11/19, 일시불, 네이버 현대카드' },
+          { id: 'item-5-11', name: '업타운 청모', amount: 221500, payer: '상호', include: false, note: '12/4, GS25춘천낭만점 14,900 + 세계주류마켓 206,600, 일시불, 네이버 현대카드' }
+        ]
+      },
+      {
+        id: 'cat-6',
+        name: '신혼집',
+        items: [
+          { id: 'item-6-1', name: '신혼집 보증금 (불로동)', amount: 7000000, payer: '상호', include: false, note: '' },
+          { id: 'item-6-2', name: '신혼집 월세', amount: 500000, payer: '공동', include: false, note: '매달 나가는 돈이라 합계 제외' },
+          { id: 'item-6-3', name: '신혼집 관리비', amount: 100000, payer: '공동', include: false, note: '매달 나가는 돈이라 합계 제외' }
+        ]
+      },
+      {
+        id: 'cat-7',
+        name: '신혼여행',
+        items: [
+          { id: 'item-7-1', name: '신혼여행 괌 항공권', amount: 745400, payer: '공동', include: true, note: '' },
+          { id: 'item-7-2', name: '숙소 (닛코 호텔)', amount: 495041, payer: '공동', include: true, note: '' },
+          { id: 'item-7-3', name: '숙소 (츠바키 타워)', amount: 1703590, payer: '공동', include: true, note: '' }
+        ]
+      },
+      {
+        id: 'cat-8',
+        name: '혼수',
+        items: [
+          { id: 'item-8-1', name: '침대', amount: 289000, payer: '진희', include: true, note: '먼데이하우스' },
+          { id: 'item-8-2', name: '매트리스', amount: 239000, payer: '진희', include: true, note: '먼데이하우스' },
+          { id: 'item-8-3', name: '리바트 옷장', amount: 1400000, payer: '진희', include: true, note: '' },
+          { id: 'item-8-4', name: '주방선반', amount: 105000, payer: '진희', include: true, note: '' },
+          { id: 'item-8-5', name: '매트리스커버+패드', amount: 63815, payer: '공동', include: true, note: '' },
+          { id: 'item-8-6', name: '옷걸이', amount: 61700, payer: '진희', include: true, note: '12/4, 오늘의집, 일시불, 네이버 현대카드' }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'wedding_budget_pages_categories_v1';
+    const RATIO_KEY = 'wedding_budget_pages_ratio_v1';
+    const DARK_KEY = 'wedding_budget_pages_dark_v1';
+    const CHART_COLORS = ['#3b82f6', '#f43f5e', '#8b5cf6', '#10b981', '#f59e0b', '#06b6d4'];
+    const PAYER_OPTIONS = ['상호', '진희', '공동'];
+
+    function cloneInitialCategories() {
+      return INITIAL_CATEGORIES.map((c) => ({
+        id: c.id,
+        name: c.name,
+        items: c.items.map((it) => ({ ...it }))
+      }));
+    }
+
+    function loadState() {
+      let categories = cloneInitialCategories();
+      let ratio = INITIAL_RATIO;
+      let darkMode = false;
+      try {
+        const savedCats = localStorage.getItem(STORAGE_KEY);
+        if (savedCats) {
+          const parsed = JSON.parse(savedCats);
+          if (Array.isArray(parsed) && parsed.length > 0) categories = parsed;
+        }
+      } catch {}
+      try {
+        const savedRatio = localStorage.getItem(RATIO_KEY);
+        if (savedRatio !== null && !Number.isNaN(Number(savedRatio))) {
+          ratio = Math.min(100, Math.max(0, Number(savedRatio)));
+        }
+      } catch {}
+      try {
+        const savedDark = localStorage.getItem(DARK_KEY);
+        if (savedDark !== null) {
+          darkMode = savedDark === 'true';
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          darkMode = true;
+        }
+      } catch {}
+      return { categories, ratio, darkMode };
+    }
+
+    const initial = loadState();
+    const state = {
+      categories: initial.categories,
+      sanghoRatio: initial.ratio,
+      darkMode: initial.darkMode,
+      collapsedCats: {},
+      searchQuery: '',
+      payerFilter: '전체',
+      includeFilter: '전체',
+      addingToCatId: null,
+      newDraft: { name: '', amount: '', payer: '공동', include: true, note: '' }
+    };
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', state.darkMode ? '#020617' : '#f8fafc');
+      const iosBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+      if (iosBar) iosBar.setAttribute('content', state.darkMode ? 'black-translucent' : 'default');
+      document.getElementById('icon-moon').classList.toggle('hidden', state.darkMode);
+      document.getElementById('icon-sun').classList.toggle('hidden', !state.darkMode);
+    }
+
+    function saveCategories() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.categories)); } catch {}
+    }
+    function saveRatio() {
+      try { localStorage.setItem(RATIO_KEY, String(state.sanghoRatio)); } catch {}
+    }
+    function saveDarkMode() {
+      try { localStorage.setItem(DARK_KEY, String(state.darkMode)); } catch {}
+    }
+
+    function formatKRW(num) {
+      const n = Number.isFinite(num) ? Math.round(num) : 0;
+      return n.toLocaleString('ko-KR');
+    }
+
+    function parseAmount(str) {
+      const digits = String(str).replace(/[^0-9]/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toast-text');
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2500);
+    }
+
+    function computeSummary() {
+      let totalIncluded = 0;
+      let totalExcluded = 0;
+      let sanghoSolo = 0;
+      let jinheeSolo = 0;
+      let jointTotal = 0;
+
+      state.categories.forEach((cat) => {
+        cat.items.forEach((item) => {
+          const amt = Number(item.amount) || 0;
+          if (item.include) {
+            totalIncluded += amt;
+            if (item.payer === '상호') sanghoSolo += amt;
+            else if (item.payer === '진희') jinheeSolo += amt;
+            else jointTotal += amt;
+          } else {
+            totalExcluded += amt;
+          }
+        });
+      });
+
+      const ratio = Math.min(100, Math.max(0, state.sanghoRatio));
+      const sanghoJointShare = Math.round((jointTotal * ratio) / 100);
+      const jinheeJointShare = jointTotal - sanghoJointShare;
+      return {
+        totalIncluded,
+        totalExcluded,
+        sanghoSolo,
+        jinheeSolo,
+        jointTotal,
+        sanghoJointShare,
+        jinheeJointShare,
+        sanghoTotal: sanghoSolo + sanghoJointShare,
+        jinheeTotal: jinheeSolo + jinheeJointShare,
+        ratio
+      };
+    }
+
+    function updateMetrics() {
+      const s = computeSummary();
+
+      document.getElementById('kpi-total-included').textContent = formatKRW(s.totalIncluded);
+      document.getElementById('badge-joint-total').textContent = `공동 ${formatKRW(s.jointTotal)}원`;
+      document.getElementById('kpi-total-excluded').textContent = `${formatKRW(s.totalExcluded)}원`;
+
+      document.getElementById('kpi-sangho-total').textContent = formatKRW(s.sanghoTotal);
+      document.getElementById('badge-sangho-ratio').textContent = `공동 ${s.ratio}%`;
+      document.getElementById('kpi-sangho-solo').textContent = `단독 ${formatKRW(s.sanghoSolo)}원`;
+      document.getElementById('kpi-sangho-joint').textContent = `+ 공동 몫 ${formatKRW(s.sanghoJointShare)}원`;
+
+      document.getElementById('kpi-jinhee-total').textContent = formatKRW(s.jinheeTotal);
+      document.getElementById('badge-jinhee-ratio').textContent = `공동 ${100 - s.ratio}%`;
+      document.getElementById('kpi-jinhee-solo').textContent = `단독 ${formatKRW(s.jinheeSolo)}원`;
+      document.getElementById('kpi-jinhee-joint').textContent = `+ 공동 몫 ${formatKRW(s.jinheeJointShare)}원`;
+
+      document.getElementById('ratio-label-pill').textContent = `상호 ${s.ratio}% : 진희 ${100 - s.ratio}%`;
+      document.getElementById('ratio-desc').textContent = `'공동' 지정 합계포함(Y) 항목 (${formatKRW(s.jointTotal)}원)을 설정 비율로 자동 배분`;
+      document.getElementById('ratio-jinhee-text').textContent = `진희 ${100 - s.ratio}%`;
+
+      const slider = document.getElementById('ratio-slider');
+      const numInput = document.getElementById('ratio-input');
+      if (Number(slider.value) !== s.ratio) slider.value = s.ratio;
+      if (document.activeElement !== numInput) numInput.value = s.ratio;
+
+      document.querySelectorAll('.ratio-preset').forEach((btn) => {
+        const active = Number(btn.dataset.preset) === s.ratio;
+        btn.className = `ratio-preset rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+          active
+            ? 'bg-blue-600 text-white'
+            : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+        }`;
+      });
+
+      document.getElementById('share-total-label').textContent = `총 ${formatKRW(s.totalIncluded)}원`;
+      const barEl = document.getElementById('share-bar');
+      const legendEl = document.getElementById('share-legend');
+
+      const activeCats = state.categories
+        .map((cat, idx) => {
+          const sub = cat.items.filter((i) => i.include).reduce((acc, i) => acc + (Number(i.amount) || 0), 0);
+          return { cat, sub, color: CHART_COLORS[idx % CHART_COLORS.length] };
+        })
+        .filter((entry) => entry.sub > 0);
+
+      barEl.innerHTML = activeCats
+        .map((entry) => {
+          const pct = s.totalIncluded > 0 ? (entry.sub / s.totalIncluded) * 100 : 0;
+          return `<div title="${escapeHtml(entry.cat.name)}: ${formatKRW(entry.sub)}원 (${pct.toFixed(1)}%)" style="width:${pct.toFixed(2)}%;background:${entry.color};" class="h-full transition-all duration-300"></div>`;
+        })
+        .join('');
+
+      legendEl.innerHTML = activeCats
+        .map((entry) => {
+          const pct = s.totalIncluded > 0 ? ((entry.sub / s.totalIncluded) * 100).toFixed(1) : '0.0';
+          return `
+            <div class="flex min-w-0 items-center gap-2">
+              <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:${entry.color};"></span>
+              <div class="min-w-0">
+                <div class="truncate text-xs font-semibold">${escapeHtml(entry.cat.name)}</div>
+                <div class="text-xs tabular-nums text-slate-500 dark:text-slate-400">${formatKRW(entry.sub)}원 (${pct}%)</div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      state.categories.forEach((cat) => {
+        const sub = cat.items.filter((i) => i.include).reduce((acc, i) => acc + (Number(i.amount) || 0), 0);
+        const exc = cat.items.filter((i) => !i.include).reduce((acc, i) => acc + (Number(i.amount) || 0), 0);
+        const pct = s.totalIncluded > 0 ? ((sub / s.totalIncluded) * 100).toFixed(1) : '0.0';
+
+        const subEl = document.getElementById(`cat-sub-${cat.id}`);
+        const pctEl = document.getElementById(`cat-pct-${cat.id}`);
+        const excEl = document.getElementById(`cat-exc-${cat.id}`);
+        const cntEl = document.getElementById(`cat-cnt-${cat.id}`);
+        if (subEl) subEl.textContent = formatKRW(sub);
+        if (pctEl) pctEl.textContent = `전체의 ${pct}%`;
+        if (cntEl) cntEl.textContent = `${cat.items.length}건`;
+        if (excEl) {
+          if (exc > 0) {
+            excEl.textContent = `제외 ${formatKRW(exc)}원`;
+            excEl.classList.remove('hidden');
+          } else {
+            excEl.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.payer-filter').forEach((btn) => {
+        const active = btn.dataset.payer === state.payerFilter;
+        btn.className = `payer-filter rounded-lg px-2.5 py-1 font-semibold transition ${
+          active
+            ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+            : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+        }`;
+      });
+      document.querySelectorAll('.include-filter').forEach((btn) => {
+        const active = btn.dataset.include === state.includeFilter;
+        btn.className = `include-filter rounded-lg px-2.5 py-1 font-semibold transition ${
+          active
+            ? 'bg-emerald-600 text-white'
+            : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+        }`;
+      });
+    }
+
+    function getPayerBtnClass(option, active) {
+      if (!active) return 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200';
+      if (option === '상호') return 'bg-blue-600 text-white shadow-sm';
+      if (option === '진희') return 'bg-rose-500 text-white shadow-sm';
+      return 'bg-violet-600 text-white shadow-sm';
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categories-container');
+      const q = state.searchQuery.trim().toLowerCase();
+      const hasActiveFilter = q !== '' || state.payerFilter !== '전체' || state.includeFilter !== '전체';
+      const summary = computeSummary();
+
+      const cardsHtml = state.categories
+        .map((cat) => {
+          const catSubtotal = cat.items.filter((i) => i.include).reduce((sum, i) => sum + (Number(i.amount) || 0), 0);
+          const catExcluded = cat.items.filter((i) => !i.include).reduce((sum, i) => sum + (Number(i.amount) || 0), 0);
+          const sharePercent = summary.totalIncluded > 0 ? ((catSubtotal / summary.totalIncluded) * 100).toFixed(1) : '0.0';
+
+          const filteredItems = cat.items.filter((item) => {
+            const matchSearch =
+              q === '' ||
+              item.name.toLowerCase().includes(q) ||
+              (item.note && item.note.toLowerCase().includes(q));
+            const matchPayer = state.payerFilter === '전체' || item.payer === state.payerFilter;
+            const matchInclude =
+              state.includeFilter === '전체' ||
+              (state.includeFilter === 'Y' && item.include) ||
+              (state.includeFilter === 'N' && !item.include);
+            return matchSearch && matchPayer && matchInclude;
+          });
+
+          if (hasActiveFilter && filteredItems.length === 0) return '';
+
+          const isCollapsed = !!state.collapsedCats[cat.id];
+          const chevronSvg = isCollapsed
+            ? '<svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>'
+            : '<svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+          const itemsHtml = filteredItems
+            .map((item) => {
+              const rowBg = !item.include
+                ? 'bg-slate-50/70 opacity-75 dark:bg-slate-950/35'
+                : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40';
+              const payerButtons = PAYER_OPTIONS.map(
+                (opt) =>
+                  `<button type="button" data-action="set-payer" data-cat="${cat.id}" data-item="${item.id}" data-payer="${opt}" class="rounded-md px-2.5 py-1 text-xs font-semibold transition ${getPayerBtnClass(opt, item.payer === opt)}">${opt}</button>`
+              ).join('');
+
+              return `
+                <div class="grid grid-cols-1 gap-2.5 px-4 py-3 transition sm:px-5 lg:grid-cols-12 lg:items-center lg:gap-3 ${rowBg}" data-row="${item.id}">
+                  <div class="lg:col-span-4">
+                    <input type="text" data-field="name" data-cat="${cat.id}" data-item="${item.id}" value="${escapeHtml(item.name)}" placeholder="항목명 입력" class="item-text-input w-full rounded-lg border border-transparent bg-transparent px-2 py-1 text-xs font-semibold text-slate-900 transition focus:border-slate-300 focus:bg-white focus:outline-none dark:text-slate-100 dark:focus:border-slate-700 dark:focus:bg-slate-800 sm:text-sm" />
+                  </div>
+
+                  <div class="flex items-center justify-between lg:col-span-2 lg:justify-end">
+                    <span class="text-xs text-slate-400 lg:hidden">금액</span>
+                    <div class="flex items-center rounded-lg border border-slate-200/80 bg-slate-50/70 px-2.5 py-1 transition focus-within:border-blue-500 focus-within:bg-white dark:border-slate-800 dark:bg-slate-950/60 dark:focus-within:border-blue-500">
+                      <input type="text" inputmode="numeric" data-field="amount" data-cat="${cat.id}" data-item="${item.id}" value="${formatKRW(item.amount)}" class="item-amount-input w-28 bg-transparent text-right text-xs font-bold tabular-nums focus:outline-none sm:text-sm lg:w-24" />
+                      <span class="ml-1 text-xs text-slate-400">원</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between lg:col-span-2 lg:justify-center">
+                    <span class="text-xs text-slate-400 lg:hidden">부담</span>
+                    <div class="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">${payerButtons}</div>
+                  </div>
+
+                  <div class="flex items-center justify-between lg:col-span-1 lg:justify-center">
+                    <span class="text-xs text-slate-400 lg:hidden">합계포함</span>
+                    <label class="inline-flex cursor-pointer select-none items-center gap-1.5">
+                      <input type="checkbox" data-action="toggle-include" data-cat="${cat.id}" data-item="${item.id}" ${item.include ? 'checked' : ''} class="h-4 w-4 rounded border-slate-300 accent-emerald-600" />
+                      <span class="text-xs font-bold ${item.include ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">${item.include ? 'Y' : 'N'}</span>
+                    </label>
+                  </div>
+
+                  <div class="lg:col-span-2">
+                    <input type="text" data-field="note" data-cat="${cat.id}" data-item="${item.id}" value="${escapeHtml(item.note)}" placeholder="비고 입력..." class="item-text-input w-full rounded-lg border border-transparent bg-transparent px-2 py-1 text-xs text-slate-500 placeholder-slate-300 transition focus:border-slate-300 focus:bg-white focus:text-slate-800 focus:outline-none dark:text-slate-400 dark:placeholder-slate-600 dark:focus:border-slate-700 dark:focus:bg-slate-800 dark:focus:text-slate-200" />
+                  </div>
+
+                  <div class="flex justify-end lg:col-span-1">
+                    <button type="button" data-action="delete-item" data-cat="${cat.id}" data-item="${item.id}" aria-label="${escapeHtml(item.name)} 삭제" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-500">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    </button>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+
+          const addFormHtml =
+            state.addingToCatId === cat.id
+              ? `
+                <div class="bg-blue-50/50 p-4 dark:bg-blue-950/20 sm:px-5">
+                  <div class="mb-2.5 text-xs font-bold text-blue-600 dark:text-blue-400">+ '${escapeHtml(cat.name)}' 새 항목 추가</div>
+                  <div class="grid grid-cols-1 gap-2.5 lg:grid-cols-12 lg:items-center">
+                    <div class="lg:col-span-4">
+                      <input id="draft-name" type="text" value="${escapeHtml(state.newDraft.name)}" placeholder="항목명 (예: 웨딩슈즈)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:text-sm" />
+                    </div>
+                    <div class="lg:col-span-2">
+                      <div class="flex items-center rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-900">
+                        <input id="draft-amount" type="text" inputmode="numeric" value="${state.newDraft.amount ? formatKRW(parseAmount(state.newDraft.amount)) : ''}" placeholder="0" class="w-full bg-transparent text-right text-xs font-bold tabular-nums focus:outline-none sm:text-sm" />
+                        <span class="ml-1 text-xs text-slate-400">원</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between lg:col-span-2 lg:justify-center">
+                      <span class="text-xs text-slate-400 lg:hidden">부담</span>
+                      <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 dark:bg-slate-800">
+                        ${PAYER_OPTIONS.map(
+                          (opt) =>
+                            `<button type="button" data-action="draft-payer" data-payer="${opt}" class="rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                              state.newDraft.payer === opt
+                                ? 'bg-blue-600 text-white'
+                                : 'text-slate-500 dark:text-slate-400'
+                            }">${opt}</button>`
+                        ).join('')}
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between lg:col-span-1 lg:justify-center">
+                      <span class="text-xs text-slate-400 lg:hidden">합계포함</span>
+                      <label class="inline-flex cursor-pointer items-center gap-1.5">
+                        <input id="draft-include" type="checkbox" ${state.newDraft.include ? 'checked' : ''} class="h-4 w-4 rounded accent-emerald-600" />
+                        <span id="draft-include-label" class="text-xs font-bold">${state.newDraft.include ? 'Y' : 'N'}</span>
+                      </label>
+                    </div>
+                    <div class="lg:col-span-2">
+                      <input id="draft-note" type="text" value="${escapeHtml(state.newDraft.note)}" placeholder="비고 (선택)" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200" />
+                    </div>
+                    <div class="flex items-center justify-end gap-1.5 lg:col-span-1">
+                      <button type="button" data-action="confirm-add" data-cat="${cat.id}" title="추가 확인" class="rounded-lg bg-blue-600 p-1.5 text-white hover:bg-blue-700">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </button>
+                      <button type="button" data-action="cancel-add" title="취소" class="rounded-lg bg-slate-200 p-1.5 text-slate-600 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `
+              : '';
+
+          return `
+            <div class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 px-4 py-3.5 dark:bg-slate-900/95 sm:px-5">
+                <button type="button" data-action="toggle-cat" data-cat="${cat.id}" class="flex items-center gap-2.5 text-left">
+                  ${chevronSvg}
+                  <span class="text-base font-bold tracking-tight">${escapeHtml(cat.name)}</span>
+                  <span id="cat-cnt-${cat.id}" class="rounded-full bg-slate-200/70 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">${cat.items.length}건</span>
+                </button>
+
+                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  <span id="cat-exc-${cat.id}" class="text-xs text-slate-400 dark:text-slate-500 ${catExcluded > 0 ? '' : 'hidden'}">제외 ${formatKRW(catExcluded)}원</span>
+                  <div class="flex items-center gap-2">
+                    <span id="cat-pct-${cat.id}" class="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">전체의 ${sharePercent}%</span>
+                    <span class="text-base font-extrabold tabular-nums">
+                      <span id="cat-sub-${cat.id}">${formatKRW(catSubtotal)}</span><span class="ml-0.5 text-xs font-normal text-slate-400">원</span>
+                    </span>
+                  </div>
+                  <button type="button" data-action="start-add" data-cat="${cat.id}" class="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-100 dark:bg-blue-500/15 dark:text-blue-400 dark:hover:bg-blue-500/25">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>항목 추가</span>
+                  </button>
+                </div>
+              </div>
+
+              ${
+                !isCollapsed
+                  ? `
+                <div class="divide-y divide-slate-100 border-t border-slate-200/80 dark:divide-slate-800/80 dark:border-slate-800">
+                  <div class="hidden grid-cols-12 gap-3 bg-slate-50/40 px-5 py-2 text-xs font-semibold text-slate-400 dark:bg-slate-950/40 dark:text-slate-500 lg:grid">
+                    <div class="col-span-4">항목명</div>
+                    <div class="col-span-2 text-right">금액 (원)</div>
+                    <div class="col-span-2 text-center">부담 주체</div>
+                    <div class="col-span-1 text-center">합계포함</div>
+                    <div class="col-span-2">비고</div>
+                    <div class="col-span-1 text-right">삭제</div>
+                  </div>
+                  ${itemsHtml}
+                  ${addFormHtml}
+                </div>
+              `
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+
+      container.innerHTML =
+        cardsHtml ||
+        `<div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">조건에 일치하는 예산 항목 없음</div>`;
+
+      if (state.addingToCatId) {
+        const draftInput = document.getElementById('draft-name');
+        if (draftInput) draftInput.focus();
+      }
+
+      updateMetrics();
+    }
+
+    function confirmAddItem(catId) {
+      const nameEl = document.getElementById('draft-name');
+      const amountEl = document.getElementById('draft-amount');
+      const noteEl = document.getElementById('draft-note');
+      const includeEl = document.getElementById('draft-include');
+
+      const trimmedName = (nameEl ? nameEl.value : state.newDraft.name).trim();
+      if (!trimmedName) {
+        showToast('항목명 입력 필요');
+        if (nameEl) nameEl.focus();
+        return;
+      }
+
+      const rawAmount = amountEl ? amountEl.value : state.newDraft.amount;
+      const noteVal = (noteEl ? noteEl.value : state.newDraft.note).trim();
+      const includeVal = includeEl ? includeEl.checked : state.newDraft.include;
+
+      const cat = state.categories.find((c) => c.id === catId);
+      if (!cat) return;
+
+      cat.items.push({
+        id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name: trimmedName,
+        amount: parseAmount(rawAmount),
+        payer: state.newDraft.payer,
+        include: includeVal,
+        note: noteVal
+      });
+
+      state.addingToCatId = null;
+      state.newDraft = { name: '', amount: '', payer: '공동', include: true, note: '' };
+      saveCategories();
+      renderCategories();
+      showToast(`'${trimmedName}' 항목 추가 완료`);
+    }
+
+    // Ratio controls
+    document.getElementById('ratio-slider').addEventListener('input', (e) => {
+      state.sanghoRatio = Math.min(100, Math.max(0, Number(e.target.value) || 0));
+      saveRatio();
+      updateMetrics();
+    });
+
+    document.getElementById('ratio-input').addEventListener('input', (e) => {
+      const val = e.target.value === '' ? 0 : Number(e.target.value);
+      state.sanghoRatio = Math.min(100, Math.max(0, Number.isFinite(val) ? Math.round(val) : 0));
+      saveRatio();
+      updateMetrics();
+    });
+
+    document.getElementById('ratio-presets').addEventListener('click', (e) => {
+      const btn = e.target.closest('.ratio-preset');
+      if (!btn) return;
+      state.sanghoRatio = Number(btn.dataset.preset);
+      saveRatio();
+      updateMetrics();
+    });
+
+    // Search & Filters
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      searchClear.classList.toggle('hidden', !state.searchQuery);
+      renderCategories();
+    });
+    searchClear.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      searchClear.classList.add('hidden');
+      renderCategories();
+    });
+
+    document.getElementById('payer-filter-group').addEventListener('click', (e) => {
+      const btn = e.target.closest('.payer-filter');
+      if (!btn) return;
+      state.payerFilter = btn.dataset.payer;
+      updateFilterButtons();
+      renderCategories();
+    });
+
+    document.getElementById('include-filter-group').addEventListener('click', (e) => {
+      const btn = e.target.closest('.include-filter');
+      if (!btn) return;
+      state.includeFilter = btn.dataset.include;
+      updateFilterButtons();
+      renderCategories();
+    });
+
+    document.getElementById('btn-expand-all').addEventListener('click', () => {
+      state.collapsedCats = {};
+      renderCategories();
+    });
+
+    document.getElementById('btn-collapse-all').addEventListener('click', () => {
+      state.categories.forEach((c) => { state.collapsedCats[c.id] = true; });
+      renderCategories();
+    });
+
+    // Header Actions
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      saveDarkMode();
+      applyTheme();
+    });
+
+    document.getElementById('btn-copy').addEventListener('click', () => {
+      const s = computeSummary();
+      const lines = [
+        '[결혼 예산표 요약 - 2027.1.9]',
+        `• 공동 비용 부담 비율: 상호 ${s.ratio}% / 진희 ${100 - s.ratio}%`,
+        `• 총합계 (합계포함 Y): ${formatKRW(s.totalIncluded)}원`,
+        `• 상호 최종 부담: ${formatKRW(s.sanghoTotal)}원 (단독 ${formatKRW(s.sanghoSolo)}원 + 공동 몫 ${formatKRW(s.sanghoJointShare)}원)`,
+        `• 진희 최종 부담: ${formatKRW(s.jinheeTotal)}원 (단독 ${formatKRW(s.jinheeSolo)}원 + 공동 몫 ${formatKRW(s.jinheeJointShare)}원)`,
+        `• 합계 제외 항목: ${formatKRW(s.totalExcluded)}원`,
+        '',
+        '[전체 항목 상세 내역]',
+        ...state.categories.flatMap((cat) => {
+          const sub = cat.items.filter((i) => i.include).reduce((acc, i) => acc + (Number(i.amount) || 0), 0);
+          return [
+            `■ ${cat.name} (소계: ${formatKRW(sub)}원)`,
+            ...cat.items.map(
+              (i) => `  - ${i.name} | ${formatKRW(i.amount)}원 | ${i.payer} | 합계포함:${i.include ? 'Y' : 'N'}${i.note ? ` | 비고: ${i.note}` : ''}`
+            )
+          ];
+        })
+      ];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('요약 및 전체 내역 복사 완료'));
+      } else {
+        showToast('클립보드 복사 미지원 환경');
+      }
+    });
+
+    document.getElementById('btn-csv').addEventListener('click', () => {
+      const rows = [['카테고리', '항목', '금액(원)', '부담', '합계포함', '비고']];
+      state.categories.forEach((cat) => {
+        cat.items.forEach((item) => {
+          rows.push([cat.name, item.name, String(item.amount), item.payer, item.include ? 'Y' : 'N', item.note || '']);
+        });
+      });
+      const csv = '\uFEFF' + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `결혼_예산표_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV 파일 다운로드 완료');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.categories = cloneInitialCategories();
+      state.sanghoRatio = INITIAL_RATIO;
+      state.addingToCatId = null;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(RATIO_KEY);
+      } catch {}
+      renderCategories();
+      showToast('노션 기준 원본 데이터로 초기화 완료');
+    });
+
+    // Delegated Category Container Events (Preserves focus during typing)
+    const catContainer = document.getElementById('categories-container');
+
+    catContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const catId = btn.dataset.cat;
+      const itemId = btn.dataset.item;
+
+      if (action === 'toggle-cat') {
+        state.collapsedCats[catId] = !state.collapsedCats[catId];
+        renderCategories();
+      } else if (action === 'start-add') {
+        state.addingToCatId = catId;
+        state.collapsedCats[catId] = false;
+        state.newDraft = { name: '', amount: '', payer: '공동', include: true, note: '' };
+        renderCategories();
+      } else if (action === 'cancel-add') {
+        state.addingToCatId = null;
+        renderCategories();
+      } else if (action === 'confirm-add') {
+        confirmAddItem(catId);
+      } else if (action === 'draft-payer') {
+        const nameEl = document.getElementById('draft-name');
+        const amountEl = document.getElementById('draft-amount');
+        const noteEl = document.getElementById('draft-note');
+        const includeEl = document.getElementById('draft-include');
+        if (nameEl) state.newDraft.name = nameEl.value;
+        if (amountEl) state.newDraft.amount = amountEl.value;
+        if (noteEl) state.newDraft.note = noteEl.value;
+        if (includeEl) state.newDraft.include = includeEl.checked;
+        state.newDraft.payer = btn.dataset.payer;
+        renderCategories();
+      } else if (action === 'set-payer') {
+        const cat = state.categories.find((c) => c.id === catId);
+        const item = cat && cat.items.find((i) => i.id === itemId);
+        if (!item) return;
+        item.payer = btn.dataset.payer;
+        saveCategories();
+        renderCategories();
+      } else if (action === 'delete-item') {
+        const cat = state.categories.find((c) => c.id === catId);
+        if (!cat) return;
+        cat.items = cat.items.filter((i) => i.id !== itemId);
+        saveCategories();
+        renderCategories();
+        showToast('항목 삭제 완료');
+      }
+    });
+
+    catContainer.addEventListener('change', (e) => {
+      const target = e.target;
+      if (target.dataset.action === 'toggle-include') {
+        const cat = state.categories.find((c) => c.id === target.dataset.cat);
+        const item = cat && cat.items.find((i) => i.id === target.dataset.item);
+        if (!item) return;
+        item.include = target.checked;
+        saveCategories();
+        renderCategories();
+      } else if (target.id === 'draft-include') {
+        state.newDraft.include = target.checked;
+        const lbl = document.getElementById('draft-include-label');
+        if (lbl) lbl.textContent = target.checked ? 'Y' : 'N';
+      }
+    });
+
+    catContainer.addEventListener('input', (e) => {
+      const target = e.target;
+      if (target.classList.contains('item-text-input')) {
+        const cat = state.categories.find((c) => c.id === target.dataset.cat);
+        const item = cat && cat.items.find((i) => i.id === target.dataset.item);
+        if (!item) return;
+        item[target.dataset.field] = target.value;
+        saveCategories();
+      } else if (target.classList.contains('item-amount-input')) {
+        const cat = state.categories.find((c) => c.id === target.dataset.cat);
+        const item = cat && cat.items.find((i) => i.id === target.dataset.item);
+        if (!item) return;
+        item.amount = parseAmount(target.value);
+        saveCategories();
+        updateMetrics();
+      } else if (target.id === 'draft-amount') {
+        state.newDraft.amount = target.value;
+      }
+    });
+
+    catContainer.addEventListener('focusin', (e) => {
+      const target = e.target;
+      if (target.classList.contains('item-amount-input')) {
+        const cat = state.categories.find((c) => c.id === target.dataset.cat);
+        const item = cat && cat.items.find((i) => i.id === target.dataset.item);
+        if (!item) return;
+        target.value = String(item.amount || 0);
+        target.select();
+      }
+    });
+
+    catContainer.addEventListener('focusout', (e) => {
+      const target = e.target;
+      if (target.classList.contains('item-amount-input')) {
+        const cat = state.categories.find((c) => c.id === target.dataset.cat);
+        const item = cat && cat.items.find((i) => i.id === target.dataset.item);
+        if (!item) return;
+        target.value = formatKRW(item.amount);
+      } else if (target.id === 'draft-amount') {
+        const parsed = parseAmount(target.value);
+        target.value = parsed ? formatKRW(parsed) : '';
+      }
+    });
+
+    catContainer.addEventListener('keydown', (e) => {
+      if (!state.addingToCatId) return;
+      if (['draft-name', 'draft-amount', 'draft-note'].includes(e.target.id)) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          confirmAddItem(state.addingToCatId);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          state.addingToCatId = null;
+          renderCategories();
+        }
+      }
+    });
+
+    // Initial Render
+    applyTheme();
+    updateFilterButtons();
+    renderCategories();
+  </script>
+</body>
+</html>
